@@ -1,4 +1,4 @@
-const VERSION = 'domino-v1';
+const VERSION = 'domino-v2';
 const CORE = [
   './', 'index.html', 'style.css', 'rules.js', 'ai.js', 'ui.js', 'app.js',
   'manifest.webmanifest', 'cairo-arabic.woff2', 'cairo-latin.woff2',
