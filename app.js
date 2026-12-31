@@ -7,7 +7,7 @@
 
   const el = {};
   ['scoreYou', 'scoreOpp', 'roundLbl', 'meterYou', 'meterOpp', 'boneCount', 'boneyard',
-    'oppRack', 'board', 'table', 'hand', 'btnDraw', 'btnSound', 'btnRestart', 'overlay',
+    'board', 'table', 'hand', 'btnDraw', 'btnSound', 'btnRestart', 'overlay',
     'sheet', 'status', 'statusText', 'endPick', 'pickL', 'pickR', 'hint', 'actions'
   ].forEach(function (id) { el[id] = document.getElementById(id); });
 
@@ -419,7 +419,6 @@
     el.meterOpp.style.width = Math.min(100, S.scores[1]) + '%';
     el.roundLbl.textContent = 'جولة ' + UI.ar(S.round);
     el.boneCount.textContent = UI.ar(S.boneyard.length);
-    UI.renderOppRack(el.oppRack, S.hands[1].length);
     UI.renderBoard(el.board, S.chain, {
       flyFrom: opts.flyFrom ? { x: opts.flyFrom.x, y: opts.flyFrom.y } : null,
       highlightLast: true

@@ -170,19 +170,6 @@ body {
 .bone-count b { font-size: 14px; font-weight: 700; color: #f3e5c2; font-variant-numeric: tabular-nums; }
 .bone-count span { font-size: 8.5px; color: #8fb3a3; margin-top: 1px; }
 
-/* طوب الخصم */
-.opp-rack {
-  position: absolute; top: 12px; inset-inline-end: 12px;
-  display: flex; gap: 2px; align-items: center;
-}
-.opp-rack .back {
-  width: 9px; height: 20px; border-radius: 2px;
-  background: linear-gradient(150deg, #22614a, #0d3527);
-  border: 1px solid rgba(233,200,119,.26);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 2px rgba(0,0,0,.4);
-  animation: rackIn .3s ease backwards;
-}
-
 .board {
   position: absolute; inset: 46px 10px 44px;
   direction: ltr;
@@ -261,7 +248,7 @@ body {
   animation: handIn .26s ease backwards;
 }
 .hand .dtile.legal { box-shadow: 0 3px 6px rgba(0,0,0,.45), 0 0 0 1.5px rgba(233,200,119,.5), inset 0 1px 0 #fff; }
-.hand .dtile.dud { opacity: .42; filter: saturate(.6); }
+.hand .dtile.dud { opacity: .92; filter: brightness(.72) saturate(.88); box-shadow: 0 2px 4px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.55); }
 .hand .dtile.sel {
   transform: translateY(-13px) scale(1.04);
   box-shadow: 0 10px 16px rgba(0,0,0,.5), 0 0 0 2px #e9c877, 0 0 22px rgba(233,200,119,.45), inset 0 1px 0 #fff;
