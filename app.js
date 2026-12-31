@@ -369,7 +369,7 @@
       html += '<div class="crown">' + (youWon ? '🏆' : '🎯') + '</div>';
       html += '<h2>' + (youWon ? 'كسبت الماتش' : 'Instinct كسب الماتش') + '</h2>';
       html += '<div class="sub">' + (youWon ? 'لعب حلو — النتيجة النهائية' : 'قربت — النتيجة النهائية') + '</div>';
-      html += '<div class="big">' + UI.ar(S.scores[0]) + ' — ' + UI.ar(S.scores[1]) + '</div>';
+      html += '<div class="big">' + S.scores[0] + ' — ' + S.scores[1] + '</div>';
       html += '<div class="label">أنت — Instinct</div>';
       html += '<button class="btn primary" id="btnNext" type="button">ماتش جديد</button>';
     } else {
@@ -379,17 +379,17 @@
       } else if (sc.winner === 0) {
         html += '<div class="crown">🏆</div><h2>كسبت الجولة</h2>';
         html += '<div class="sub">' + (sc.reason === 'out' ? 'نزّلت كل طوبك' : 'Instinct اتقفل ومعاه طوب أكتر') + '</div>';
-        html += '<div class="big">+' + UI.ar(sc.points) + '</div>';
+        html += '<div class="big">+' + sc.points + '</div>';
       } else {
         html += '<div class="crown">🎯</div><h2>Instinct كسب الجولة</h2>';
         html += '<div class="sub">' + (sc.reason === 'out' ? 'نزّل كل طوبه' : 'اتقفلت ومعاك طوب أكتر') + '</div>';
-        html += '<div class="big">-' + UI.ar(sc.points) + '</div>';
+        html += '<div class="big">-' + sc.points + '</div>';
       }
       if (loser != null && S.hands[loser].length) {
         html += '<div class="label">الطوب اللي فاضل لـ ' + (loser === 0 ? 'يك' : 'Instinct') + '</div>';
         html += '<div class="tiles-row" id="resTiles"></div>';
       }
-      html += '<div class="score-line">أنت ' + UI.ar(S.scores[0]) + ' — ' + UI.ar(S.scores[1]) + ' Instinct</div>';
+      html += '<div class="score-line">أنت ' + S.scores[0] + ' — ' + S.scores[1] + ' Instinct</div>';
       html += '<button class="btn primary" id="btnNext" type="button">الجولة اللي بعدها</button>';
     }
     UI.openSheet(html);
@@ -413,8 +413,8 @@
   function render(opts) {
     opts = opts || {};
     document.querySelector('.table-frame').classList.toggle('your-turn', S.phase === 'play' && S.turn === 0);
-    el.scoreYou.textContent = UI.ar(S.scores[0]);
-    el.scoreOpp.textContent = UI.ar(S.scores[1]);
+    el.scoreYou.textContent = String(S.scores[0]);
+    el.scoreOpp.textContent = String(S.scores[1]);
     el.meterYou.style.width = Math.min(100, S.scores[0]) + '%';
     el.meterOpp.style.width = Math.min(100, S.scores[1]) + '%';
     el.roundLbl.textContent = 'جولة ' + UI.ar(S.round);

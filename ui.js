@@ -56,11 +56,34 @@
     return b;
   }
 
-  /* ---- board layout: grows both ways, wraps into rows when the width runs out ---- */
-  const TW = 60, TH = 30, GAP = 4, ROW_GAP = 8;
+  /* ---- board layout: grows both ways, wraps into rows when the width runs out ----
+     tile size is chosen per position: the biggest tile that still fits the box */
+  const GAP = 5, ROW_GAP = 9, MAX_TW = 74, MIN_TW = 38;
+
+  function metrics(n, boxW, boxH) {
+    let best = null;
+    for (let perRow = 3; perRow <= 6; perRow++) {
+      const tw = Math.floor((boxW - (perRow - 1) * GAP) / perRow);
+      if (tw < MIN_TW) continue;
+      const th = Math.round(tw * 0.5);
+      const rows = Math.ceil(Math.max(1, n) / perRow);
+      const h = rows * th + (rows - 1) * ROW_GAP;
+      if (h > boxH) continue;
+      if (!best || tw > best.tw) best = { perRow: perRow, tw: tw, th: th };
+    }
+    if (!best) {
+      const perRow = Math.max(2, Math.min(6, Math.floor((boxW + GAP) / (MIN_TW + GAP))));
+      const tw = Math.floor((boxW - (perRow - 1) * GAP) / perRow);
+      best = { perRow: perRow, tw: tw, th: Math.round(tw * 0.5) };
+    }
+    best.tw = Math.min(best.tw, MAX_TW);
+    best.th = Math.round(best.tw * 0.5);
+    return best;
+  }
 
   function layout(chain, boxW, boxH) {
-    const perRow = Math.max(1, Math.floor((boxW + GAP) / (TW + GAP)));
+    const m = metrics(chain.length, boxW, boxH);
+    const perRow = m.perRow, TW = m.tw, TH = m.th;
     const rows = Math.ceil(chain.length / perRow) || 1;
     const usedH = rows * TH + (rows - 1) * ROW_GAP;
     const top = Math.max(0, Math.round((boxH - usedH) / 2));
@@ -76,7 +99,7 @@
         : startX + (count - 1 - j) * (TW + GAP);
       out.push({ x: x, y: top + r * (TH + ROW_GAP), entry: chain[i], idx: i });
     }
-    return { items: out, perRow: perRow, rows: rows, top: top };
+    return { items: out, perRow: perRow, rows: rows, top: top, tw: TW, th: TH };
   }
 
   function renderBoard(boardEl, chain, opts) {
@@ -94,6 +117,9 @@
     for (let i = 0; i < L.items.length; i++) {
       const it = L.items[i];
       const el = tile(it.entry);
+      el.style.width = L.tw + 'px';
+      el.style.height = L.th + 'px';
+      el.style.setProperty('--pip', Math.max(3.6, L.th * 0.19) + 'px');
       el.style.left = it.x + 'px';
       el.style.top = it.y + 'px';
       if (i === lastIdx && opts.animateLast !== false) el.classList.add('last', 'placed');
