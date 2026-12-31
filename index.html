@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>دومينو — قصاد Instinct</title>
+<meta name="description" content="لعبة دومينو مصرية، تلعبها قصاد Instinct على تليفونك.">
+<meta name="theme-color" content="#0a2b20">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-tile" aria-hidden="true">
+        <i class="bt-half"><b style="--x:22%;--y:22%"></b><b style="--x:78%;--y:22%"></b><b style="--x:50%;--y:50%"></b><b style="--x:22%;--y:78%"></b><b style="--x:78%;--y:78%"></b></i>
+        <i class="bt-div"></i>
+        <i class="bt-half"><b style="--x:22%;--y:22%"></b><b style="--x:78%;--y:78%"></b></i>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">دومينو</span>
+        <span class="brand-sub">قصاد Instinct</span>
+      </span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSound" type="button" aria-label="الصوت" title="الصوت">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z" fill="currentColor"/><path id="sndWave" d="M15.4 8.4a5 5 0 0 1 0 7.2M18 5.9a8.6 8.6 0 0 1 0 12.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path id="sndMute" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="display:none"/></svg>
+      </button>
+      <button class="icon-btn" id="btnRestart" type="button" aria-label="ابدأ من الأول" title="ابدأ من الأول">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="scoreboard" id="scoreboard">
+    <div class="side you">
+      <div class="who-row"><span class="dot you-dot"></span><span class="who">أنت</span></div>
+      <div class="pts" id="scoreYou">٠</div>
+      <div class="meter"><i id="meterYou"></i></div>
+    </div>
+    <div class="mid">
+      <div class="round-lbl" id="roundLbl">جولة ١</div>
+      <div class="target">لـ ١٠٠ نقطة</div>
+    </div>
+    <div class="side opp">
+      <div class="who-row"><span class="who">Instinct</span><span class="dot opp-dot"></span></div>
+      <div class="pts" id="scoreOpp">٠</div>
+      <div class="meter opp"><i id="meterOpp"></i></div>
+    </div>
+  </section>
+
+  <div class="table-frame">
+    <div class="table" id="table">
+      <div class="inlay" aria-hidden="true"></div>
+      <div class="boneyard" id="boneyard" role="button" tabindex="0" aria-label="الباطن">
+        <span class="bone-stack" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="bone-count"><b id="boneCount">١٤</b><span>الباطن</span></span>
+      </div>
+      <div class="opp-rack" id="oppRack" aria-label="طوب Instinct"></div>
+      <div class="board" id="board"></div>
+      <div class="endpick" id="endPick" hidden>
+        <button class="endpick-btn" id="pickL" type="button"><span class="ep-arrow">◀</span><span>الشمال</span></button>
+        <button class="endpick-btn" id="pickR" type="button"><span>اليمين</span><span class="ep-arrow">▶</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="statusbar"><div class="pill" id="status"><span class="pdot"></span><span id="statusText">…</span></div></div>
+
+  <section class="hand-wrap">
+    <div class="hand" id="hand"></div>
+    <div class="actions" id="actions">
+      <button class="btn primary" id="btnDraw" type="button" hidden>اسحب من الباطن</button>
+      <div class="hint" id="hint"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="rules.js"></script>
+<script src="ai.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
