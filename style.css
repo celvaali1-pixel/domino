@@ -248,7 +248,7 @@ body {
   animation: handIn .26s ease backwards;
 }
 .hand .dtile.legal { box-shadow: 0 3px 6px rgba(0,0,0,.45), 0 0 0 1.5px rgba(233,200,119,.5), inset 0 1px 0 #fff; }
-.hand .dtile.dud { opacity: .92; filter: brightness(.72) saturate(.88); box-shadow: 0 2px 4px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.55); }
+.hand .dtile.dud { opacity: .74; box-shadow: 0 1px 3px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.5); }
 .hand .dtile.sel {
   transform: translateY(-13px) scale(1.04);
   box-shadow: 0 10px 16px rgba(0,0,0,.5), 0 0 0 2px #e9c877, 0 0 22px rgba(233,200,119,.45), inset 0 1px 0 #fff;
